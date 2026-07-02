@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рецепт {{ dish }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .recipe-list {
+            list-style: none;
+            padding: 0;
+        }
+        .recipe-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 16px;
+        }
+        .recipe-list li:last-child {
+            border-bottom: none;
+        }
+        .servings-info {
+            color: #666;
+            font-style: italic;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .error {
+            color: #d32f2f;
+            background-color: #ffebee;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #d32f2f;
+        }
+        .navigation {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+        .navigation a {
+            display: inline-block;
+            color: #1976d2;
+            text-decoration: none;
+            margin: 5px 10px;
+            padding: 8px 15px;
+            background-color: #e3f2fd;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .navigation a:hover {
+            background-color: #bbdefb;
+            text-decoration: none;
+        }
+        .servings-controls {
+            margin: 20px 0;
+        }
+        .servings-controls a {
+            padding: 5px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .servings-controls a:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if error %}
+            <div class="error">
+                <h2>Ошибка</h2>
+                <p>{{ error }}</p>
+            </div>
+        {% else %}
+            <h1>🍳 Рецепт: {{ dish }}</h1>
+
+            <div class="servings-info">
+                {% if servings == 1 %}
+                    📝 Ингредиенты на 1 порцию:
+                {% elif servings < 5 %}
+                    📝 Ингредиенты на {{ servings }} порции:
+                {% else %}
+                    📝 Ингредиенты на {{ servings }} порций:
+                {% endif %}
+            </div>
+
+            <ul class="recipe-list">
+                {% for ingredient, amount in recipe.items %}
+                    <li><strong>{{ ingredient }}:</strong> {{ amount }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="servings-controls">
+                <p>Изменить количество порций:</p>
+                <a href="?servings=1">1 порция</a>
+                <a href="?servings=2">2 порции</a>
+                <a href="?servings=3">3 порции</a>
+                <a href="?servings=4">4 порции</a>
+                <a href="?servings=5">5 порций</a>
+            </div>
+        {% endif %}
+
+        <div class="navigation">
+            <p><strong>Доступные рецепты:</strong></p>
+            <a href="/omlet/">🥚 Омлет</a>
+            <a href="/pasta/">🍝 Паста</a>
+            <a href="/buter/">🥪 Бутерброд</a>
+        </div>
+    </div>
+</body>
+</html>
